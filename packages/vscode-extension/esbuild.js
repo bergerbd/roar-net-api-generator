@@ -2,6 +2,7 @@
 const esbuild = require("esbuild");
 const fs = require("node:fs");
 const path = require("node:path");
+const { typemfShared } = require("@typemf/vscode-runtime/esbuild");
 
 const production = process.argv.includes("--production");
 const watch = process.argv.includes("--watch");
@@ -78,6 +79,27 @@ async function main() {
     plugins: [esbuildProblemMatcherPlugin],
   });
 
+  // The generated metamodels as a shared TypeMF module ("typemf.modules" in
+  // package.json). typemfShared() takes @typemf/* from the TypeMF runtime
+  // instead of bundling them, so the packages end up in the runtime's shared
+  // registry and the TypeMF instance editor can open mapping models.
+  const modelCtx = await esbuild.context({
+    entryPoints: ["src/roarNetModel.ts"],
+    bundle: true,
+    format: "cjs",
+    minify: production,
+    sourcemap: !production,
+    sourcesContent: false,
+    platform: "node",
+    outfile: "dist/roar-net-model.cjs",
+    // The UVL reader bundles uvl-parser/antlr4, see importMetaUrlShim.
+    define: {
+      "import.meta.url": importMetaUrlShim,
+    },
+    logLevel: "warning",
+    plugins: [typemfShared()],
+  });
+
   const webviewCtx = await esbuild.context({
     entryPoints: ["webview-ui/src/main.ts"],
     bundle: true,
@@ -93,10 +115,22 @@ async function main() {
   copyWebviewCss();
 
   if (watch) {
-    await Promise.all([extensionCtx.watch(), webviewCtx.watch()]);
+    await Promise.all([
+      extensionCtx.watch(),
+      modelCtx.watch(),
+      webviewCtx.watch(),
+    ]);
   } else {
-    await Promise.all([extensionCtx.rebuild(), webviewCtx.rebuild()]);
-    await Promise.all([extensionCtx.dispose(), webviewCtx.dispose()]);
+    await Promise.all([
+      extensionCtx.rebuild(),
+      modelCtx.rebuild(),
+      webviewCtx.rebuild(),
+    ]);
+    await Promise.all([
+      extensionCtx.dispose(),
+      modelCtx.dispose(),
+      webviewCtx.dispose(),
+    ]);
   }
 }
 

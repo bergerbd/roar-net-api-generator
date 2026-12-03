@@ -1,6 +1,7 @@
 # Everything is bundled into dist/ by esbuild; ship only what the extension needs at runtime.
 **
 !dist/extension.js
+!dist/roar-net-model.cjs
 !dist/webview/main.js
 !dist/webview/main.css
 !schemas/**

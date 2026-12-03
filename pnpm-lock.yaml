@@ -176,17 +176,17 @@ importers:
   packages/vscode-extension:
     dependencies:
       '@typemf/core':
-        specifier: ^0.10.0
-        version: 0.10.0
+        specifier: ^0.12.0
+        version: 0.12.0
       '@typemf/json':
-        specifier: ^0.10.0
-        version: 0.10.0(@typemf/core@0.10.0)
+        specifier: ^0.12.0
+        version: 0.12.0(@typemf/core@0.12.0)
       '@typemf/node':
-        specifier: ^0.10.0
-        version: 0.10.0(@typemf/core@0.10.0)
+        specifier: ^0.12.0
+        version: 0.12.0(@typemf/core@0.12.0)
       '@typemf/xmi':
-        specifier: ^0.10.0
-        version: 0.10.0(@typemf/core@0.10.0)
+        specifier: ^0.12.0
+        version: 0.12.0(@typemf/core@0.12.0)
       nunjucks:
         specifier: ^3.2.4
         version: 3.2.4(chokidar@3.6.0)
@@ -198,8 +198,11 @@ importers:
         specifier: ^9.9.0
         version: 9.39.5
       '@typemf/generator':
-        specifier: ^0.10.0
-        version: 0.10.0(chokidar@3.6.0)
+        specifier: ^0.12.0
+        version: 0.12.0(chokidar@3.6.0)
+      '@typemf/vscode-runtime':
+        specifier: ^0.12.0
+        version: 0.12.0(@typemf/core@0.12.0)(@typemf/json@0.12.0(@typemf/core@0.12.0))(@typemf/node@0.12.0(@typemf/core@0.12.0))(@typemf/xmi@0.12.0(@typemf/core@0.12.0))(esbuild@0.23.1)
       '@types/mocha':
         specifier: ^10.0.7
         version: 10.0.10
@@ -976,27 +979,40 @@ packages:
   '@textlint/types@15.8.0':
     resolution: {integrity: sha512-Anhc6y5736YIsvqae0U6k0YmB2M/QVHkEeOv2aydAn/WIkdI69dCOiDbe3/+RagS3qstFTSFWJzNRA2lUjv19w==}
 
-  '@typemf/core@0.10.0':
-    resolution: {integrity: sha512-rLNiL1o/iZ4cBBJD1+xT40jlulEAKO84PDvrCeAqL3LHOQ1PNLK4itfeDtd5fgI4spuOmE1pDagFVVe3CpJ97Q==}
+  '@typemf/core@0.12.0':
+    resolution: {integrity: sha512-J5zHpkAD20DajeLBXzOxOA6nYlDQ+Rt8WBBgtqABvL+U4yejBewHPNjeGJEwzLcBHO3OaJI5JFzbKRY8agumUw==}
 
-  '@typemf/generator@0.10.0':
-    resolution: {integrity: sha512-r9va5CgRkukKxdW567tbOtgeypg8hX5moSXSDyNs3fRPlJPEBPMEOu/zZCH6aixsT17qHSc3EESTTSy2boeT1w==}
+  '@typemf/generator@0.12.0':
+    resolution: {integrity: sha512-/XrOG1y+OHoXms51WVej9bgPg3gkmWKBUtYZRP1XjFW1303Y32jAJ5B2lIyQf1eV+HarG0Ac795nmM8hJQEdaQ==}
     hasBin: true
 
-  '@typemf/json@0.10.0':
-    resolution: {integrity: sha512-JkW5ZyaYQMEwSvdK8q/1yUsu2N5s2RbchKoW7bH6r8dZofQISI7XOIgEFJQGVIrWktPaRTfTl7Vk/nYlrfHVUA==}
+  '@typemf/json@0.12.0':
+    resolution: {integrity: sha512-kw3pvOkdOoJqvNOtjwcuIcmlrnFmGltP4bDMb+UsDN4n0Jqlud7/Vbqprxb/SPCIS9G60YCZd2NRgi20T9YLtA==}
     peerDependencies:
-      '@typemf/core': ^0.10.0
+      '@typemf/core': ^0.12.0
 
-  '@typemf/node@0.10.0':
-    resolution: {integrity: sha512-qJ4XnQPfYnHIj6ZjqaMs6iThE+2Y66dWzxNRGhx21kX9L+cb+M46ch7mFVyApu7q5Yjv8Jfw56aigGE/YMPE3g==}
+  '@typemf/node@0.12.0':
+    resolution: {integrity: sha512-16Cwbrka5TLvAuB0nTrDZwQ1Yo5R0r3TotS0FK1q/75KzzJs21p/LMH+qM7tfEOW1bwykt4GyBuKmj3g0/oL7Q==}
     peerDependencies:
-      '@typemf/core': ^0.10.0
+      '@typemf/core': ^0.12.0
 
-  '@typemf/xmi@0.10.0':
-    resolution: {integrity: sha512-A9Xngr0mrq3BICuDEZUHmSupFWQTZi5zAKcu+wLiXhbLtNzeCzTYP9eI5aqO3y9pFSR+gvdhGKKKYFWXS0+KKA==}
+  '@typemf/vscode-runtime@0.12.0':
+    resolution: {integrity: sha512-za3aIB1JOk9dpQiiJIqCebcK+cx3Zs3O+XRfmc5h+T4r4MnDqpvDc1HN8LzzTaFH1fUPT6mGJlsarxV0qZFZGQ==}
+    engines: {node: '>=22'}
     peerDependencies:
-      '@typemf/core': ^0.10.0
+      '@typemf/core': ^0.12.0
+      '@typemf/json': ^0.12.0
+      '@typemf/node': ^0.12.0
+      '@typemf/xmi': ^0.12.0
+      esbuild: '>=0.20.0'
+    peerDependenciesMeta:
+      esbuild:
+        optional: true
+
+  '@typemf/xmi@0.12.0':
+    resolution: {integrity: sha512-eJGR6B2C45hTAuLW5oHO7+gf441VXhydqX/M+dxdlSz0umfok4XjYTtXfGQ+wvLI7tsGGivhepd0HG1hJZd5Gw==}
+    peerDependencies:
+      '@typemf/core': ^0.12.0
 
   '@types/estree@1.0.9':
     resolution: {integrity: sha512-GhdPgy1el4/ImP05X05Uw4cw2/M93BCUmnEvWZNStlCzEKME4Fkk+YpoA5OiHNQmoS7Cafb8Xa3Pya8m1Qrzeg==}
@@ -3447,30 +3463,40 @@ snapshots:
     dependencies:
       '@textlint/ast-node-types': 15.8.0
 
-  '@typemf/core@0.10.0': {}
+  '@typemf/core@0.12.0': {}
 
-  '@typemf/generator@0.10.0(chokidar@3.6.0)':
+  '@typemf/generator@0.12.0(chokidar@3.6.0)':
     dependencies:
-      '@typemf/core': 0.10.0
-      '@typemf/node': 0.10.0(@typemf/core@0.10.0)
-      '@typemf/xmi': 0.10.0(@typemf/core@0.10.0)
+      '@typemf/core': 0.12.0
+      '@typemf/node': 0.12.0(@typemf/core@0.12.0)
+      '@typemf/xmi': 0.12.0(@typemf/core@0.12.0)
       ajv: 8.20.0
       nunjucks: 3.2.4(chokidar@3.6.0)
       prettier: 3.9.9
     transitivePeerDependencies:
       - chokidar
 
-  '@typemf/json@0.10.0(@typemf/core@0.10.0)':
+  '@typemf/json@0.12.0(@typemf/core@0.12.0)':
     dependencies:
-      '@typemf/core': 0.10.0
+      '@typemf/core': 0.12.0
 
-  '@typemf/node@0.10.0(@typemf/core@0.10.0)':
+  '@typemf/node@0.12.0(@typemf/core@0.12.0)':
     dependencies:
-      '@typemf/core': 0.10.0
+      '@typemf/core': 0.12.0
 
-  '@typemf/xmi@0.10.0(@typemf/core@0.10.0)':
+  '@typemf/vscode-runtime@0.12.0(@typemf/core@0.12.0)(@typemf/json@0.12.0(@typemf/core@0.12.0))(@typemf/node@0.12.0(@typemf/core@0.12.0))(@typemf/xmi@0.12.0(@typemf/core@0.12.0))(esbuild@0.23.1)':
     dependencies:
-      '@typemf/core': 0.10.0
+      '@typemf/core': 0.12.0
+      '@typemf/json': 0.12.0(@typemf/core@0.12.0)
+      '@typemf/node': 0.12.0(@typemf/core@0.12.0)
+      '@typemf/xmi': 0.12.0(@typemf/core@0.12.0)
+      semver: 7.8.5
+    optionalDependencies:
+      esbuild: 0.23.1
+
+  '@typemf/xmi@0.12.0(@typemf/core@0.12.0)':
+    dependencies:
+      '@typemf/core': 0.12.0
       '@xmldom/xmldom': 0.9.12
 
   '@types/estree@1.0.9': {}

@@ -40,10 +40,26 @@
     "directory": "packages/vscode-extension"
   },
   "extensionDependencies": [
-    "typemf.instance-editor"
+    "typemf.instance-editor",
+    "typemf.vscode-runtime"
   ],
   "activationEvents": [],
   "main": "./dist/extension.js",
+  "typemf": {
+    "modules": {
+      "roar-net-model": {
+        "path": "./dist/roar-net-model.cjs",
+        "version": "0.1.0",
+        "packages": {
+          "http://roar-net.com/mapping": "MappingPackageImpl",
+          "http://roar-net.com/variability": "VariabilityPackageImpl"
+        },
+        "resourceFactories": {
+          "uvl": "UvlResourceFactory"
+        }
+      }
+    }
+  },
   "contributes": {
     "jsonValidation": [
       {
@@ -85,7 +101,8 @@
   "packageManager": "pnpm@12.4.1",
   "devDependencies": {
     "@eslint/js": "^9.9.0",
-    "@typemf/generator": "^0.10.0",
+    "@typemf/generator": "^0.12.0",
+    "@typemf/vscode-runtime": "^0.12.0",
     "@types/mocha": "^10.0.7",
     "@types/node": "^20.14.0",
     "@types/nunjucks": "^3.2.6",
@@ -103,10 +120,10 @@
     "vitest": "^2.0.0"
   },
   "dependencies": {
-    "@typemf/core": "^0.10.0",
-    "@typemf/json": "^0.10.0",
-    "@typemf/node": "^0.10.0",
-    "@typemf/xmi": "^0.10.0",
+    "@typemf/core": "^0.12.0",
+    "@typemf/json": "^0.12.0",
+    "@typemf/node": "^0.12.0",
+    "@typemf/xmi": "^0.12.0",
     "nunjucks": "^3.2.4",
     "uvl-parser": "^0.5.0"
   }
